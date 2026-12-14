@@ -1,12 +1,18 @@
 const form = document.getElementById("todo");
 let todoField = document.getElementById("to-do-list");
-
 window.addEventListener('load', (event) => {
   if(!localStorage.getItem('todoList')) {
     populateStorage();
   } else {
     setList();
   }
+
+const slider = document.getElementById('slider-bar');
+const sliderValue = document.getElementById('slider-value');
+  
+  slider.addEventListener('input', () => {
+      sliderValue.textContent = slider.value;
+  });
 
   // Add event listeners to buttons
   const addBtn = document.querySelector("#add-item-btn");

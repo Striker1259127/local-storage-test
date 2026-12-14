@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/personal-style.css">
+</head>
+<body>
+    <header>
+        <h1>Slider List Generator</h1>
+    </header>
+    <main class="container">
+        <form id="todo">
+            <fieldset>
+                <label>
+                Action
+                <input
+                    id="to_do_input"
+                    placeholder="Add a to-do item"
+                    autocomplete="on"
+                />
+                </label>
+            </fieldset>
+            <fieldset>
+                <label>
+                    Value
+                        <input type="range" id="slider-bar" min="0" max="100" value="50">
+                        <span id="slider-value">50</span>
+                </label>
+            </fieldset>
+            <h2>My Todo List:</h2>
+            <fieldset id="to-do-list">
+            </fieldset>
+            <div class="grid">
+                <button id="add-item-btn">Add Item</button>
+            </div>
+            <br>
+            <div class="grid">
+                <button id="save-list-btn">Save List</button>
+                <button id="clear-list-btn">Clear List</button>
+            </div>
+        </form>
+    </main>
+    <script src="todo.js"></script>
+</body>
+</html>
