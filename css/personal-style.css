@@ -152,7 +152,7 @@
   display: block;
 }
 
-elect, textarea {
+select, textarea {
   line-height: inherit;
   padding: 0.5rem 1rem;;
   border-radius: 0.25rem;

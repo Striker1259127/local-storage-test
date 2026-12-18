@@ -1,3 +1,4 @@
+/*
 const form = document.getElementById("todo");
 let todoField = document.getElementById("to-do-list");
 window.addEventListener('load', (event) => {
@@ -67,9 +68,13 @@ function clearLocalStorage() {
 }
 
 function saveList(event) {
-  // reset the list and start over
-  localStorage.clear("todoList");
-  populateStorage();
+  if (imageLink) {
+    localStorage.setItem("backgroundImage", imageLink);
+    console.log("Image link saved:", imageLink);
+    setBackgroundImage();
+  } else {
+    console.error("No image link provided!");
+  }
 
   let todoArray = [];
 
@@ -96,6 +101,21 @@ function addItem(event) {
     event.preventDefault();
 }
 
+function SaveImageLink(imageLink)
+{
+  localStorage.setItem("backgroundImage", imageLink)
+  console.log(localStorage.getItem("backgroundImage"));
+}
+
+function setBackgroundImage() {
+  const savedImageLink = localStorage.getItem("backgroundImage");
+  if (savedImageLink) {
+    document.body.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${savedImageLink})`;
+    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundPosition = "center";
+  }
+}
+
 function clearList(event) {
   // Clear local storage
   clearLocalStorage();
@@ -105,3 +125,58 @@ function clearList(event) {
   
   event.preventDefault();
 }
+  */
+
+// Define todoField
+// Define todoField (if used elsewhere in your code)
+// Save the image link to localStorage
+// Save the image link to localStorage
+function SaveImageLink(imageLink) {
+  if (imageLink) {
+    localStorage.setItem("backgroundImage", imageLink);
+    console.log("Image link saved:", imageLink); // Debugging log
+  } else {
+    console.error("No image link provided!");
+    alert("Please enter a valid image URL.");
+  }
+}
+
+// Set the background image from localStorage
+function setBackgroundImage() {
+  const savedImageLink = localStorage.getItem("backgroundImage");
+  if (savedImageLink) {
+    // Combine gradient and image in the background
+    document.body.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${savedImageLink})`;
+    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundPosition = "center";
+    console.log("Background image set:", savedImageLink); // Debugging log
+  } else {
+    console.warn("No background image found in localStorage.");
+  }
+}
+
+// Clear the background image
+function clearBackgroundImage() {
+  // Remove the image link from localStorage
+  localStorage.removeItem("backgroundImage");
+
+  // Reset the background to just the gradient
+  document.body.style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5))`;
+  console.log("Background image cleared.");
+}
+
+// Event listeners
+document.getElementById("save-list-btn").addEventListener("click", (event) => {
+  event.preventDefault(); // Prevent form submission
+  const imageLink = document.getElementById("to_do_input").value.trim();
+  SaveImageLink(imageLink);
+  setBackgroundImage();
+});
+
+document.getElementById("clear-list-btn").addEventListener("click", (event) => {
+  event.preventDefault(); // Prevent form submission
+  clearBackgroundImage();
+});
+
+// Set the background image on page load
+document.addEventListener("DOMContentLoaded", setBackgroundImage);
